@@ -1,0 +1,212 @@
+; 4H-SiC Material Parameter File for Sentaurus Device
+; Based on published data and experimental measurements
+
+Material = "4H-SiC" {
+  
+  ; Basic material properties
+  Crystalline
+  
+  ; Lattice properties
+  LatticeParameters {
+    a = 3.073      ; Angstrom
+    c = 10.053     ; Angstrom
+    alpha = 90     ; degrees
+    beta = 90
+    gamma = 120
+  }
+  
+  ; Band structure parameters
+  BandGap {
+    Chi0 = 3.7              ; Electron affinity (eV)
+    Eg0 = 3.26              ; Band gap at 0K (eV)
+    alpha = 3.3e-4          ; Temperature coefficient (eV/K)
+    beta = 0                ; Temperature coefficient (K)
+  }
+  
+  EffectiveIntrinsicDensity {
+    Model = Constant
+    Nc300 = 1.7e19          ; Conduction band DOS at 300K (cm^-3)
+    Nv300 = 2.5e19          ; Valence band DOS at 300K (cm^-3)
+    NcPower = 1.5           ; Temperature exponent
+    NvPower = 1.5
+  }
+  
+  ; Dielectric constant
+  Epsilon {
+    epsilon_r = 9.7         ; Relative permittivity (perpendicular to c-axis)
+  }
+  
+  ; Mobility models
+  Mobility {
+    
+    ; Electrons
+    eConstant {
+      mu0 = 950             ; Low field mobility (cm^2/Vs)
+    }
+    
+    eDopingDependence {
+      mu_min1 = 40          ; Minimum mobility (cm^2/Vs)
+      mu1 = 950             ; Maximum mobility (cm^2/Vs)
+      Cref1 = 1.94e17       ; Reference doping (cm^-3)
+      alpha1 = 0.61         ; Exponent
+    }
+    
+    eHighFieldSaturation {
+      vsat = 2.0e7          ; Saturation velocity (cm/s)
+      beta0 = 2.0           ; Field exponent
+    }
+    
+    eEnormal {
+      A_N = 1.0e6           ; Normal field coefficient
+      B_N = 1.8e7           ; Normal field coefficient
+      lambda = 0.125        ; Exponent
+    }
+    
+    ; Holes
+    hConstant {
+      mu0 = 120             ; Low field mobility (cm^2/Vs)
+    }
+    
+    hDopingDependence {
+      mu_min1 = 15          ; Minimum mobility (cm^2/Vs)
+      mu1 = 120             ; Maximum mobility (cm^2/Vs)
+      Cref1 = 1.76e19       ; Reference doping (cm^-3)
+      alpha1 = 0.34         ; Exponent
+    }
+    
+    hHighFieldSaturation {
+      vsat = 2.0e7          ; Saturation velocity (cm/s)
+      beta0 = 2.0           ; Field exponent
+    }
+    
+    hEnormal {
+      A_N = 1.0e6           ; Normal field coefficient
+      B_N = 1.8e7           ; Normal field coefficient
+      lambda = 0.125        ; Exponent
+    }
+  }
+  
+  ; Recombination models
+  Recombination {
+    
+    ; Shockley-Read-Hall (SRH)
+    SRH {
+      tau_min_e = 1e-8      ; Minimum electron lifetime (s)
+      tau_max_e = 3e-6      ; Maximum electron lifetime (s)
+      Nref_e = 1e16         ; Reference doping (cm^-3)
+      gamma_e = 1           ; Exponent
+      
+      tau_min_h = 1e-8      ; Minimum hole lifetime (s)
+      tau_max_h = 3e-6      ; Maximum hole lifetime (s)
+      Nref_h = 1e16         ; Reference doping (cm^-3)
+      gamma_h = 1           ; Exponent
+    }
+    
+    ; Auger recombination
+    Auger {
+      C_n = 5.0e-31         ; Electron Auger coefficient (cm^6/s)
+      C_p = 2.0e-31         ; Hole Auger coefficient (cm^6/s)
+    }
+    
+    ; Band-to-band tunneling (Schenk model)
+    Band2Band {
+      A_btb_e = 4.0e14      ; Electron B2B coefficient
+      B_btb_e = 2.0e7       ; Electron B2B field coefficient
+      A_btb_h = 4.0e14      ; Hole B2B coefficient
+      B_btb_h = 2.0e7       ; Hole B2B field coefficient
+    }
+  }
+  
+  ; Impact ionization (for breakdown simulation)
+  ImpactIonization {
+    
+    ; Electrons
+    eImpactIonization {
+      a0 = 2.0e6            ; Low field coefficient (cm^-1)
+      a1 = 0                ; Temperature coefficient
+      a2 = 0                ; Temperature coefficient
+      b0 = 2.0e7            ; Critical field (V/cm)
+      c0 = 0                ; Field exponent
+      d0 = 0                ; Field exponent
+    }
+    
+    ; Holes
+    hImpactIonization {
+      a0 = 4.0e6            ; Low field coefficient (cm^-1)
+      a1 = 0                ; Temperature coefficient
+      a2 = 0                ; Temperature coefficient
+      b0 = 2.2e7            ; Critical field (V/cm)
+      c0 = 0                ; Field exponent
+      d0 = 0                ; Field exponent
+    }
+  }
+  
+  ; Thermal properties
+  Thermal {
+    kappa = 4.9             ; Thermal conductivity (W/cm-K)
+    c_v = 1.66              ; Specific heat (J/cm^3-K)
+  }
+  
+  ; Optical properties (for future use)
+  Optics {
+    n = 2.65                ; Refractive index
+    k = 0                   ; Extinction coefficient
+  }
+}
+
+; SiO2 (Gate Oxide) properties
+Material = "SiO2" {
+  
+  ; Dielectric constant
+  Epsilon {
+    epsilon_r = 3.9         ; Relative permittivity
+  }
+  
+  ; Band gap
+  BandGap {
+    Chi0 = 0.9              ; Electron affinity (eV)
+    Eg0 = 9.0               ; Band gap (eV)
+  }
+  
+  ; Effective masses for tunneling
+  EffectiveMass {
+    me_tunnel = 0.5         ; Electron tunneling mass
+    mh_tunnel = 0.5         ; Hole tunneling mass
+  }
+  
+  ; Barrier heights
+  BarrierHeight {
+    Electron = 2.8          ; Electron barrier from SiC (eV)
+    Hole = 3.0              ; Hole barrier from SiC (eV)
+  }
+  
+  ; Thermal properties
+  Thermal {
+    kappa = 0.014           ; Thermal conductivity (W/cm-K)
+    c_v = 1.65              ; Specific heat (J/cm^3-K)
+  }
+}
+
+; Polysilicon (Gate) properties
+Material = "PolySi" {
+  
+  ; Dielectric constant
+  Epsilon {
+    epsilon_r = 11.9        ; Relative permittivity
+  }
+  
+  ; Band gap
+  BandGap {
+    Chi0 = 4.05             ; Electron affinity (eV)
+    Eg0 = 1.12              ; Band gap (eV)
+  }
+  
+  ; Conductivity (heavily doped)
+  Conductivity = 1000       ; S/cm
+  
+  ; Thermal properties
+  Thermal {
+    kappa = 0.3             ; Thermal conductivity (W/cm-K)
+    c_v = 1.63              ; Specific heat (J/cm^3-K)
+  }
+}
